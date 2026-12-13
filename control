@@ -1,0 +1,8 @@
+Package: com.xflags.countryhomemenu
+Name: XFlagsCountryHomeMenu
+Version: 1.0.2
+Architecture: iphoneos-arm64
+Description: Safe and cached RTL country badge for X
+Maintainer: Developer
+Author: Developer
+Section: Tweaks
