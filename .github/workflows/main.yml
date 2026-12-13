@@ -17,17 +17,21 @@ jobs:
         env:
           THEOS: ${{ github.workspace }}/theos
         run: |
-          brew install ldid make fakeroot
+          brew install ldid dpkg make
           git clone --recursive https://github.com/theos/theos.git "$THEOS"
 
-      - name: Build package (Rootless)
+      - name: Build and package (Rootless)
         env:
           THEOS: ${{ github.workspace }}/theos
+          THEOS_MAKE_PATH: ${{ github.workspace }}/theos/makefiles
           THEOS_PACKAGE_SCHEME: rootless
+          THEOS_PACKAGE_DPKG_DEB_COMPRESSION: gzip
         run: |
-          make package
+          make clean
+          make package FINALPACKAGE=1
 
       - name: Upload .deb artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: tweak-deb-package
