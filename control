@@ -1,8 +1,0 @@
-Package: com.xflags.countryhomemenu
-Name: XFlagsCountryHomeMenu
-Version: 1.0.0
-Architecture: iphoneos-arm64
-Description: Experimental flags, RTL country badge, and long-press home menu for X
-Maintainer: Developer
-Author: Developer
-Section: Tweaks
