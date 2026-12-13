@@ -1,0 +1,34 @@
+name: Build Jailbreak Tweak (.deb)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Theos and dependencies
+        env:
+          THEOS: ${{ github.workspace }}/theos
+        run: |
+          brew install ldid make fakeroot
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+
+      - name: Build package (Rootless)
+        env:
+          THEOS: ${{ github.workspace }}/theos
+          THEOS_PACKAGE_SCHEME: rootless
+        run: |
+          make package
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tweak-deb-package
+          path: packages/*.deb
